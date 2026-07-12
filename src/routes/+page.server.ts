@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 import { fail, redirect } from '@sveltejs/kit';
-import { PUBLIC_API_URL, PUBLIC_CC } from '$env/static/public';
+import { env } from '$env/dynamic/public';
 
 export const actions = {
   permitVisitSave: async ({ request, fetch }) => {
@@ -21,7 +21,7 @@ export const actions = {
       formData.set('tanggal_kunjungan', isoLocal);
     }
 
-    const apiUrl = PUBLIC_API_URL;
+    const apiUrl = env.PUBLIC_API_URL;
     let laravelResponse;
 
     try {

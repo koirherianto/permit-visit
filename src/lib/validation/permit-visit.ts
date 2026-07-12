@@ -47,9 +47,9 @@ export const permitVisitSchema = z.object({
   no_hp_pic: indoPhone,
 
   // input[type=datetime-local]
-  tanggal_kunjungan: z.coerce.date({ required_error: 'Tanggal & waktu masuk wajib diisi' }),
+  tanggal_kunjungan: z.coerce.date({ error: 'Tanggal & waktu masuk wajib diisi' }),
   // input[type=date]
-  tanggal_berakhir: z.coerce.date({ required_error: 'Tanggal selesai wajib diisi' }),
+  tanggal_berakhir: z.coerce.date({ error: 'Tanggal selesai wajib diisi' }),
 
   nama_ingin_ditemui: z.string().trim().min(2, 'Nama wajib diisi').max(255),
   jabatan_ingin_ditemui: z.string().trim().min(2, 'Jabatan/Bagian wajib diisi').max(255),

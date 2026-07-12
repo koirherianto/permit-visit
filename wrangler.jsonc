@@ -1,0 +1,11 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "permit-visit",
+	"compatibility_date": "2026-07-12",
+	"compatibility_flags": ["nodejs_als"],
+	"pages_build_output_dir": ".svelte-kit/cloudflare",
+	"vars": {
+		"PUBLIC_API_URL": "https://visit.indoeka.com",
+		"PUBLIC_CC": "IED"
+	}
+}
