@@ -1,9 +1,19 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "permit-visit",
+	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2026-07-12",
-	"compatibility_flags": ["nodejs_als"],
-	"pages_build_output_dir": ".svelte-kit/cloudflare",
+	// nodejs_compat includes AsyncLocalStorage (needed by SvelteKit) + other Node APIs
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"observability": {
+		"enabled": true
+	},
+	// Public runtime vars (must stay PUBLIC_* for SvelteKit $env)
+	// Override per-environment in Cloudflare dashboard or via `wrangler secret` / vars
 	"vars": {
 		"PUBLIC_API_URL": "https://visit.indoeka.com",
 		"PUBLIC_CC": "IED"

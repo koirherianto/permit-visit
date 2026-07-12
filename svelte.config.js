@@ -6,13 +6,18 @@ const config = {
 	// Consult https://svelte.dev/docs/kit/integrations
 	// for more information about preprocessors
 	preprocess: vitePreprocess(),
-	kit: { 
-		adapter: adapter(),
+	kit: {
+		adapter: adapter({
+			// Use wrangler.jsonc for local platform proxy (bindings/vars) during dev & preview
+			platformProxy: {
+				configPath: 'wrangler.jsonc',
+				persist: true
+			}
+		}),
 		alias: {
-			"@/*": "./path/to/lib/*",
-		}, 
+			'@/*': './src/lib/*'
+		}
 	}
 };
 
 export default config;
-
